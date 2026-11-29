@@ -908,6 +908,7 @@ html body.ugec-company-open>*:not(#ugecCompanyView){display:none!important}
         <button class="tab-btn hidden" id="tabReviewsBtn" data-tab="reviews"><i class="fa-solid fa-magnifying-glass"></i> المراجعة والتقييم</button>
         <button class="tab-btn" data-tab="teams"><i class="fa-solid fa-users"></i> الفرق والجامعات</button>
         <button class="tab-btn" data-tab="presentations"><i class="fa-solid fa-file-powerpoint"></i> العرض التقديمي للمشروع</button>
+        <button class="tab-btn" data-tab="series"><i class="fa-solid fa-circle-play"></i> سلسلة التعرف على تصميم المحطات</button>
         <button class="tab-btn" data-tab="report"><i class="fa-solid fa-file-contract"></i> التقرير الشامل</button>
       </nav>
 
@@ -1046,6 +1047,22 @@ html body.ugec-company-open>*:not(#ugecCompanyView){display:none!important}
       </section>
 
       <!-- Report -->
+      <section class="tab-pane hidden" id="tab-series">
+        <div class="ugec-card rounded-2xl p-5 space-y-4">
+          <div>
+            <div class="font-bold text-lg">سلسلة التعرف على تصميم المحطات</div>
+            <p class="text-sm text-slate-400 mt-2">حلقات مسجلة عن تصميم المحطات.</p>
+          </div>
+          <form id="seriesForm" class="hidden space-y-2" onsubmit="return addSeriesEpisode(event)">
+            <div class="font-bold text-sm">إضافة حلقة جديدة</div>
+            <input id="seriesTitle" type="text" maxlength="200" required placeholder="عنوان الحلقة" class="w-full rounded-xl p-3 text-sm bg-slate-900 border border-slate-700 text-white">
+            <input id="seriesLink" type="url" required placeholder="رابط الحلقة على Google Drive (أي حد معاه اللينك)" dir="ltr" class="w-full rounded-xl p-3 text-sm bg-slate-900 border border-slate-700 text-white">
+            <button type="submit" class="ugec-chip amber"><i class="fa-solid fa-plus"></i> إضافة الحلقة</button>
+          </form>
+          <p id="seriesStatus" class="hidden text-sm text-amber-300"></p>
+          <div id="seriesList" class="space-y-4"></div>
+        </div>
+      </section>
       <section class="tab-pane hidden" id="tab-report">
         <div class="ugec-card rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
@@ -1383,6 +1400,7 @@ html body.ugec-company-open>*:not(#ugecCompanyView){display:none!important}
 <script src="ugec-reviews.js?v=2"></script>
 <script src="ugec-celebrations.js"></script>
 <script src="ugec-presentations.js"></script>
+<script src="ugec-series.js"></script>
 <script src="ugec-report-directory.js"></script>
 <div id="ugecCompanyView" hidden lang="ar" dir="rtl" aria-label="تعرّف على UGEC">
 <div class="reading-progress" id="ugec-company-readingProgress" aria-hidden="true"></div>
