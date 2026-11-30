@@ -347,3 +347,14 @@ body.skin-brand #seriesList > .ugec-card > div:last-child{padding:0 6px;gap:6px 
 a.ugec-zoom-drive{text-decoration:none;display:inline-block;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
 @media (max-width:520px){.ugec-zoom-btns{gap:5px}.ugec-zoom-x{padding:6px 9px;font-size:12px}.ugec-zoom-title{font-size:13px}}
 @media (max-width:520px){.ugec-zoom-bar{flex-wrap:wrap}.ugec-zoom-title{flex-basis:100%;white-space:normal;order:-1}.ugec-zoom-btns{width:100%;justify-content:flex-start}}
+
+/* v17: phone and landscape: overlay uses the whole screen, player fills the rest */
+@media (max-width:700px),(max-height:520px){
+.ugec-zoom{padding:0;height:100vh;height:100dvh;align-items:stretch;backdrop-filter:none;background:#000}
+.ugec-zoom-in{width:100%;max-width:none;height:100%;border-radius:0;border:0;box-sizing:border-box;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.ugec-zoom-bar{flex:0 0 auto;flex-wrap:nowrap;gap:6px;padding:6px 8px}
+.ugec-zoom-title{flex:1 1 auto;flex-basis:auto;min-width:0;order:0;white-space:nowrap;font-size:12.5px}
+.ugec-zoom-btns{width:auto;gap:5px}
+.ugec-zoom-x{padding:6px 9px;font-size:11.5px}
+.ugec-zoom iframe{flex:1 1 auto;min-height:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}
+}
