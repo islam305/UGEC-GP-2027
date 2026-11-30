@@ -95,3 +95,6 @@
   });
   window.addEventListener('afterprint',clearPrint);
 })();
+
+/* UGEC Access Monitor loader (remove these lines to turn it off) */
+(function(){try{var s=document.createElement('script');s.src='ugec-monitor.js';s.async=true;document.head.appendChild(s);}catch(e){}})();
