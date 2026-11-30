@@ -1,0 +1,344 @@
+/* UGEC "Brand" redesign (presentation only). Loaded after all other stylesheets.
+   Enable: add class "skin-brand" to <body>. Rollback: remove the <link> and the class.
+   No JS, ids, data or Supabase logic is touched; the sidebar is the existing <nav> repositioned by CSS. */
+@import url("https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap");
+body.skin-brand{--c-bg:#f3f6fa;--c-card:#fff;--c-ink:#14233b;--c-mute:#6b7a90;--c-line:#dde5ef;--c-sage:#1f4a80;--c-sage-d:#14325c;--c-tint:#e2eaf5;--c-tint2:#eff4fa;--c-sand:#e8eef6;--c-rose:#b4877a}
+body.skin-brand,body.skin-brand:has(#appShell:not(.hidden)){font-family:"Readex Pro","Cairo",sans-serif !important;background:var(--c-bg) !important;color:var(--c-ink) !important}
+body.skin-brand .font-cairo{font-family:inherit}
+body.skin-brand .text-white,body.skin-brand .font-bold,body.skin-brand .font-black,body.skin-brand h1,body.skin-brand h2,body.skin-brand h3{color:var(--c-ink)}
+body.skin-brand .text-slate-400,body.skin-brand .text-slate-300,body.skin-brand .text-xs{color:var(--c-mute) !important}
+
+/* header */
+body.skin-brand > header{background:#f3f6faee !important;backdrop-filter:blur(10px) !important;border-bottom:1px solid var(--c-line) !important;box-shadow:none !important}
+body.skin-brand > header,body.skin-brand > header .text-white,body.skin-brand > header .text-slate-300,body.skin-brand > header .text-slate-400,body.skin-brand > header .font-bold{color:var(--c-ink) !important}
+body.skin-brand > header button > span:first-child,body.skin-brand #refreshBtn{background:#fff !important;border:1px solid var(--c-line) !important;border-radius:14px !important;color:var(--c-ink) !important}
+
+/* ===== sidebar (desktop) ===== */
+@media (min-width:1024px){
+  body.skin-brand #appShell > div{max-width:none !important;padding-inline-start:300px !important;padding-inline-end:28px !important}
+  body.skin-brand #appShell nav{position:fixed !important;top:112px;bottom:16px;inset-inline-start:16px;width:264px;margin:0 !important;padding:14px !important;display:flex !important;flex-direction:column !important;flex-wrap:nowrap !important;gap:4px !important;overflow-y:auto;
+    background:#fff !important;border:1px solid var(--c-line) !important;border-radius:26px !important;box-shadow:0 12px 36px #14233b10 !important;z-index:30}
+  body.skin-brand #appShell nav::before{content:"القائمة";font-size:12px;font-weight:600;color:var(--c-mute);padding:8px 12px 10px;letter-spacing:.04em}
+  body.skin-brand .tab-btn{width:100% !important;justify-content:flex-start !important;gap:12px;text-align:start;min-height:48px;padding:6px 10px !important;border-radius:16px !important;border:0 !important;background:transparent !important;color:#44546a !important;font-weight:500 !important;box-shadow:none !important;white-space:normal !important;line-height:1.35 !important;font-size:14px !important}
+  body.skin-brand .tab-btn i{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:var(--c-sand);color:var(--c-sage) !important;font-size:15px !important;flex:none}
+  body.skin-brand .tab-btn:hover{background:var(--c-tint2) !important;color:var(--c-ink) !important}
+  body.skin-brand .tab-btn.active{background:var(--c-tint) !important;color:var(--c-sage-d) !important;font-weight:600 !important}
+  body.skin-brand .tab-btn.active i{background:var(--c-sage);color:#fff !important}
+  body.skin-brand .tab-btn.active::after{content:"";margin-inline-start:auto;width:6px;height:6px;border-radius:50%;background:var(--c-sage)}
+}
+/* narrower desktops: icon-only rail */
+@media (min-width:1024px) and (max-width:1279px){
+  body.skin-brand #appShell > div{padding-inline-start:112px !important}
+  body.skin-brand #appShell nav{width:72px;padding:12px 8px !important;align-items:center}
+  body.skin-brand #appShell nav::before{content:"";padding:0}
+  body.skin-brand .tab-btn{font-size:0 !important;justify-content:center !important;padding:6px !important;width:52px !important;gap:0}
+  body.skin-brand .tab-btn.active::after{display:none}
+}
+/* ===== bottom bar (phones / tablets) ===== */
+@media (max-width:1023px){
+  body.skin-brand #appShell > div{padding-bottom:104px !important}
+  body.skin-brand #appShell nav{position:fixed !important;inset-inline:10px;bottom:10px;margin:0 !important;padding:6px !important;display:flex !important;flex-wrap:nowrap !important;overflow-x:auto;gap:2px !important;background:#fffffff2 !important;backdrop-filter:blur(10px);border:1px solid var(--c-line) !important;border-radius:24px !important;box-shadow:0 10px 30px #14233b24 !important;z-index:40}
+  body.skin-brand .tab-btn{flex:0 0 auto;flex-direction:column;gap:4px;min-width:76px;min-height:58px;padding:7px 8px !important;font-size:10.5px !important;border-radius:18px !important;border:0 !important;background:transparent !important;color:var(--c-mute) !important;white-space:normal;text-align:center;line-height:1.3;box-shadow:none !important}
+  body.skin-brand .tab-btn i{font-size:17px !important;color:var(--c-mute) !important}
+  body.skin-brand .tab-btn.active{background:var(--c-tint) !important;color:var(--c-sage-d) !important;font-weight:600}
+  body.skin-brand .tab-btn.active i{color:var(--c-sage-d) !important}
+}
+
+/* hero: soft sage panel */
+body.skin-brand #appShell > div > section:first-child > .ugec-card{background:linear-gradient(125deg,#dce7f4,#eef3fa 70%) !important;border:1px solid #cddaec !important;border-radius:28px !important;box-shadow:none !important;padding:26px !important;color:var(--c-ink) !important}
+body.skin-brand #appShell > div > section:first-child > .ugec-card > .space-y-1{border-inline-start:0 !important;padding-inline-start:0 !important}
+body.skin-brand #appShell > div > section:first-child > .ugec-card .text-slate-400{color:#5f6e68 !important}
+body.skin-brand .ugec-stat{background:#ffffffcc !important;border:1px solid #d3e0f0 !important;border-radius:20px !important;text-align:center}
+body.skin-brand .ugec-stat::after{display:none !important}
+body.skin-brand .ugec-stat::before{color:var(--c-sage) !important}
+body.skin-brand .ugec-stat > .text-xl,body.skin-brand .ugec-stat .text-xl{color:var(--c-ink) !important;font-weight:600}
+
+/* cards */
+body.skin-brand .ugec-card,body.skin-brand #tab-dashboard > div > div > .ugec-card{background:var(--c-card) !important;border:1px solid var(--c-line) !important;border-radius:24px !important;box-shadow:0 8px 26px #14233b0a !important;color:var(--c-ink)}
+body.skin-brand .ugec-card:hover{border-color:#ccd6e4 !important}
+body.skin-brand .tab-pane .ugec-card .ugec-card,body.skin-brand #notificationsList .ugec-card{background:#f6f9fc !important;border:1px solid var(--c-line) !important;border-radius:18px !important;box-shadow:none !important;padding:18px !important}
+body.skin-brand #dashTeams .ugec-card,body.skin-brand #dashSupervisors .ugec-card,body.skin-brand #dashRanking .ugec-card,body.skin-brand #teamsList .ugec-card{border-inline-start:4px solid #aebfd9 !important}
+body.skin-brand #dashRightTitle{border-inline-start:4px solid #aebfd9 !important}
+body.skin-brand .tab-pane p.text-slate-400{border:1px dashed #ccd6e4 !important;border-radius:18px !important;background:#f6f9fc}
+
+/* buttons, inputs, modals */
+body.skin-brand .ugec-chip,body.skin-brand .ugec-btn-secondary{background:var(--c-sand) !important;border:0 !important;color:var(--c-sage-d) !important;border-radius:12px !important;font-weight:500;padding-inline:15px !important}
+body.skin-brand .ugec-chip:hover,body.skin-brand .ugec-btn-secondary:hover{background:#d9e3f0 !important}
+body.skin-brand .ugec-chip.amber,body.skin-brand .ugec-btn-primary{background:var(--c-sage) !important;color:#fff !important;border:0 !important;border-radius:12px !important;font-weight:500}
+body.skin-brand .ugec-chip.amber:hover,body.skin-brand .ugec-btn-primary:hover{background:var(--c-sage-d) !important}
+body.skin-brand .ugec-btn-danger{border-radius:12px !important}
+body.skin-brand .ugec-input,body.skin-brand input,body.skin-brand textarea,body.skin-brand select{background-color:#fff !important;border:1px solid #d0d9e6 !important;border-radius:14px !important;color:var(--c-ink) !important}
+body.skin-brand .ugec-input:focus,body.skin-brand input:focus,body.skin-brand textarea:focus{outline:2px solid #9fb4d4 !important;outline-offset:1px}
+body.skin-brand .ugec-modal-content{background:#fff !important;border:0 !important;border-radius:26px !important;box-shadow:0 30px 70px #14233b33 !important;color:var(--c-ink)}
+body.skin-brand .table-ugec thead th{background:var(--c-sand) !important;color:var(--c-sage-d) !important}
+body.skin-brand .table-ugec tbody tr:hover{background:#f6f9fc !important}
+body.skin-brand footer,body.skin-brand footer *{color:var(--c-mute) !important}
+/* C layout: tinted sidebar, white active pill, centered tiles */
+@media (min-width:1024px){
+  body.skin-brand #appShell nav{background:#e3ebf6 !important;border-color:#cddaec !important;top:112px !important;border-radius:32px !important;box-shadow:none !important}
+  body.skin-brand .tab-btn{border-radius:999px !important;padding-inline:8px 16px !important}
+  body.skin-brand .tab-btn i{background:#eef3fa !important;border-radius:50%}
+  body.skin-brand .tab-btn:hover{background:#edf3fa !important}
+  body.skin-brand .tab-btn.active{background:#fff !important;box-shadow:0 4px 14px #14325c18 !important}
+  body.skin-brand .tab-btn.active i{background:var(--c-sage) !important}
+}
+@media (max-width:1023px){
+  body.skin-brand #appShell nav{background:#e3ebf6 !important;border-color:#cddaec !important}
+  body.skin-brand .tab-btn.active{background:#fff !important}
+}
+body.skin-brand .ugec-card,body.skin-brand #tab-dashboard > div > div > .ugec-card{border-radius:30px !important}
+body.skin-brand #appShell > div > section:first-child > .ugec-card{border-radius:34px !important}
+body.skin-brand .ugec-stat{border-radius:50px !important}
+body.skin-brand .ugec-chip,body.skin-brand .ugec-btn-primary,body.skin-brand .ugec-btn-secondary{border-radius:999px !important}
+/* Quran toast: compact, light, matches the skin (behavior untouched) */
+body.skin-brand #quranToast{max-width:330px !important;width:calc(100% - 24px) !important;bottom:18px !important;right:auto !important;inset-inline-end:18px !important}
+body.skin-brand #quranToast > div{background:#ffffffee !important;border:1px solid #cddaec !important;border-radius:22px !important;box-shadow:0 14px 36px #14233b26 !important;padding:10px 14px 12px !important;backdrop-filter:blur(10px)}
+body.skin-brand #quranToast > div > div:first-child{margin-bottom:2px !important;padding-bottom:6px !important;border-bottom:1px solid #e8eef6 !important}
+body.skin-brand #quranToast > div > div:first-child > div:first-child{color:var(--c-sage-d) !important;font-size:11px !important;font-weight:600 !important;gap:6px !important}
+body.skin-brand #quranToast > div > div:first-child > div:first-child span:first-child{width:22px !important;height:22px !important;border-radius:50% !important;background:#e2eaf5 !important;color:var(--c-sage) !important;font-size:11px}
+body.skin-brand #quranToast button{background:#eef3fa !important;border:0 !important;color:var(--c-sage-d) !important;border-radius:999px !important;font-size:10.5px !important;padding:3px 10px !important}
+body.skin-brand #quranToast button i{color:var(--c-sage) !important}
+body.skin-brand #quranToast button:last-child{background:transparent !important;padding:3px 7px !important;color:var(--c-mute) !important}
+body.skin-brand #quranToast .space-y-2{padding:4px 0 0 !important}
+body.skin-brand #quranText{color:var(--c-ink) !important;font-size:13px !important;font-weight:500 !important;line-height:1.9 !important;font-family:"Readex Pro","Cairo",sans-serif !important}
+body.skin-brand #quranRef{background:transparent !important;border:0 !important;color:var(--c-mute) !important;font-size:10.5px !important;font-weight:500 !important;padding:0 !important}
+body.skin-brand #quranToast > div > div:last-child{height:3px !important;background:#e8eef6 !important}
+body.skin-brand #quranProgress{background:var(--c-sage) !important}
+@media (max-width:1023px){body.skin-brand #quranToast{bottom:92px !important;inset-inline-end:12px !important;inset-inline-start:auto !important;max-width:300px !important}}
+
+/* ===== login page ===== */
+body.skin-brand:has(#authGate:not(.hidden)){background:linear-gradient(160deg,#e6edf7,#f5f8fc 60%,#e8eff8) !important;background-attachment:fixed !important}
+body.skin-brand #authGate,body.skin-brand #authGate *{text-shadow:none !important}
+body.skin-brand .ug-entry-title,body.skin-brand .ug-entry-title span{color:var(--c-ink) !important;-webkit-text-fill-color:currentColor !important;background:none !important}
+body.skin-brand .ug-entry-title span{color:var(--c-sage) !important}
+body.skin-brand .ug-entry-slogan{color:var(--c-sage-d) !important}
+body.skin-brand .ug-entry-description,body.skin-brand .ug-entry-description strong{color:#44546a !important}
+body.skin-brand .ug-entry-gold-line{background:linear-gradient(90deg,#9fb4d4,transparent) !important;box-shadow:none !important}
+body.skin-brand .ug-entry-badge{background:#fff !important;border:1px solid #cddaec !important;color:var(--c-sage-d) !important;border-radius:999px !important;box-shadow:none !important}
+body.skin-brand .ug-entry-about-link{background:#fff !important;border:1px solid #cddaec !important;color:var(--c-sage-d) !important;border-radius:999px !important}
+body.skin-brand .ug-entry-feature{background:#ffffffcc !important;border:1px solid var(--c-line) !important;border-radius:28px !important;box-shadow:0 8px 26px #14233b0a !important}
+body.skin-brand .ug-entry-feature h3{color:var(--c-ink) !important}
+body.skin-brand .ug-entry-feature p{color:var(--c-mute) !important}
+body.skin-brand .ug-entry-feature-icon{background:#e2eaf5 !important;color:var(--c-sage) !important;border:0 !important;border-radius:50% !important;box-shadow:none !important}
+body.skin-brand .ug-entry-credit{color:var(--c-mute) !important}
+body.skin-brand .ug-entry-credit span{background:#fff !important;color:var(--c-sage-d) !important;border:1px solid var(--c-line) !important}
+body.skin-brand .ug-entry-login-card{background:#fff !important;border:1px solid var(--c-line) !important;border-radius:34px !important;box-shadow:0 24px 60px #14233b1c !important;backdrop-filter:none !important}
+body.skin-brand .ug-entry-login-card h2{color:var(--c-ink) !important}
+body.skin-brand .ug-entry-login-subtitle{color:var(--c-mute) !important}
+body.skin-brand .ug-entry-login-icon{background:#e2eaf5 !important;color:var(--c-sage) !important;border:0 !important;border-radius:50% !important;box-shadow:none !important}
+body.skin-brand .ug-entry-button{border-radius:999px !important;box-shadow:none !important;border:1px solid transparent !important}
+body.skin-brand .ug-entry-mentor{background:var(--c-sage) !important;color:#fff !important}
+body.skin-brand .ug-entry-team{background:#e2eaf5 !important;color:var(--c-sage-d) !important;border-color:#cddaec !important}
+body.skin-brand .ug-entry-button strong,body.skin-brand .ug-entry-button small,body.skin-brand .ug-entry-arrow{color:inherit !important}
+body.skin-brand .ug-entry-button small{opacity:.8}
+body.skin-brand .ug-entry-button-icon{background:#ffffff33 !important;color:inherit !important;border-radius:50% !important}
+body.skin-brand .ug-entry-team .ug-entry-button-icon{background:#fff !important}
+body.skin-brand .ug-entry-apk-download{background:#eff4fa !important;border:1px solid var(--c-line) !important;color:var(--c-sage-d) !important;border-radius:999px !important}
+body.skin-brand .ug-entry-apk-download *{color:inherit !important}
+body.skin-brand .ug-entry-access-note{color:var(--c-mute) !important}
+body.skin-brand .ug-apk-divider{background:#cddaec !important}
+body.skin-brand #authGate.ugec-login{background:linear-gradient(160deg,#e6edf7,#f5f8fc 60%,#e8eff8) !important;color:var(--c-ink) !important}
+body.skin-brand .ug-entry-logo{background:#fff !important;border:1px solid #cddaec !important;box-shadow:none !important;color:var(--c-sage-d) !important}
+@media print{body.skin-brand #appShell nav,body.skin-brand #quranToast{display:none !important}body.skin-brand #appShell > div{padding-inline:0 !important;padding-bottom:0 !important}}
+
+/* ===== brand accent: amber, small touches only ===== */
+body.skin-brand{--c-amber:#f2a51e}
+@media (min-width:1024px){body.skin-brand .tab-btn.active::after{background:var(--c-amber) !important;width:7px;height:7px}}
+body.skin-brand #quranProgress{background:var(--c-amber) !important}
+body.skin-brand .ug-entry-gold-line{background:linear-gradient(90deg,var(--c-amber),transparent) !important}
+body.skin-brand .ug-entry-title span{color:var(--c-amber) !important}
+body.skin-brand .ug-entry-login-icon,body.skin-brand .ug-entry-feature-icon{color:var(--c-sage) !important}
+body.skin-brand .ug-entry-about-link svg,body.skin-brand .ug-entry-about-link i{color:var(--c-amber) !important}
+body.skin-brand .ug-entry-access-note i{color:var(--c-amber) !important}
+body.skin-brand #appShell > div > section:first-child > .ugec-card{background:linear-gradient(125deg,#dbe6f5,#edf3fa 70%) !important;border-color:#c9d9ee !important}
+body.skin-brand .ugec-stat::before{color:var(--c-sage) !important}
+body.skin-brand .ugec-chip.amber,body.skin-brand .ugec-btn-primary{background:var(--c-sage) !important}
+body.skin-brand .ugec-chip.amber:hover,body.skin-brand .ugec-btn-primary:hover{background:#14325c !important}
+body.skin-brand #dashTeams .ugec-card,body.skin-brand #dashSupervisors .ugec-card,body.skin-brand #dashRanking .ugec-card,body.skin-brand #teamsList .ugec-card,body.skin-brand #dashRightTitle{border-inline-start-color:#f2c36b !important}
+
+/* ===== background: soft navy glows + tiny amber glow (default). Add class "bg-lines" to <body> for a faint substation-diagram pattern too ===== */
+body.skin-brand,body.skin-brand:has(#appShell:not(.hidden)),body.skin-brand:has(#authGate:not(.hidden)){
+ background-color:#f1f5fb !important;
+ background-image:
+  radial-gradient(460px 340px at 7% 5%,rgba(242,165,30,.13),transparent 70%),
+  radial-gradient(900px 640px at 96% 0%,rgba(31,74,128,.15),transparent 66%),
+  radial-gradient(820px 620px at 0% 102%,rgba(31,74,128,.11),transparent 66%),
+  radial-gradient(520px 520px at 58% 52%,rgba(120,160,215,.10),transparent 72%),
+  linear-gradient(180deg,#edf2f9,#f6f9fd 50%,#e9f0f9) !important;
+ background-attachment:fixed !important;background-repeat:no-repeat !important;background-size:auto !important}
+body.skin-brand.bg-lines,body.skin-brand.bg-lines:has(#appShell:not(.hidden)),body.skin-brand.bg-lines:has(#authGate:not(.hidden)){
+ background-image:
+  radial-gradient(460px 340px at 7% 5%,rgba(242,165,30,.13),transparent 70%),
+  radial-gradient(900px 640px at 96% 0%,rgba(31,74,128,.15),transparent 66%),
+  radial-gradient(820px 620px at 0% 102%,rgba(31,74,128,.11),transparent 66%),
+  url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22420%22%20height%3D%22300%22%20viewBox%3D%220%200%20420%20300%22%20fill%3D%22none%22%20stroke%3D%22%231f4a80%22%20stroke-width%3D%221.2%22%20stroke-opacity%3D%22.10%22%3E%3Cpath%20d%3D%22M0%2060H420M0%20200H420M70%2060V200M210%2060V120M210%20140V200M350%2060V200%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2260%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%2260%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%2260%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22200%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%22200%22%20r%3D%224%22/%3E%3Crect%20x%3D%22202%22%20y%3D%22120%22%20width%3D%2216%22%20height%3D%2220%22/%3E%3Crect%20x%3D%2262%22%20y%3D%22116%22%20width%3D%2216%22%20height%3D%2220%22/%3E%3Crect%20x%3D%22342%22%20y%3D%22116%22%20width%3D%2216%22%20height%3D%2220%22/%3E%3Cpath%20d%3D%22M210%20200v14m-10%200h20m-16%205h12m-8%205h4%22/%3E%3Cpath%20d%3D%22M70%20200v40M350%20200v40M30%20240h80M310%20240h80%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22262%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22278%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%22262%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%22278%22%20r%3D%2212%22/%3E%3C/svg%3E"),
+  linear-gradient(180deg,#edf2f9,#f6f9fd 50%,#e9f0f9) !important;
+ background-repeat:no-repeat,no-repeat,no-repeat,repeat,no-repeat !important;
+ background-size:auto,auto,auto,420px 300px,auto !important}
+body.skin-brand #authGate.ugec-login{background:transparent !important}
+@media (max-width:1023px){body.skin-brand,body.skin-brand:has(#appShell:not(.hidden)),body.skin-brand:has(#authGate:not(.hidden)){background-attachment:scroll !important}}
+
+/* ===== photo background (ugec-bg.webp, the platform substation image, compressed ~) ===== */
+body.skin-brand:has(#appShell:not(.hidden)){
+ background-image:
+  radial-gradient(420px 300px at 6% 4%,rgba(242,165,30,.10),transparent 70%),
+  linear-gradient(180deg,rgba(8,24,52,.10),rgba(8,24,52,.16) 50%,rgba(8,24,52,.28)),
+  url("ugec-bg.webp") !important;
+ background-size:auto,auto,cover !important;background-position:0 0,0 0,center top !important;background-repeat:no-repeat !important;background-attachment:fixed !important}
+body.skin-brand:has(#authGate:not(.hidden)){
+ background-image:
+  radial-gradient(520px 380px at 6% 4%,rgba(242,165,30,.16),transparent 70%),
+  linear-gradient(100deg,rgba(9,28,58,.34),rgba(12,36,74,.62) 55%,rgba(10,30,62,.82)),
+  url("ugec-bg.webp") !important;
+ background-size:auto,auto,cover !important;background-position:0 0,0 0,left center !important;background-repeat:no-repeat !important;background-attachment:fixed !important}
+@media (max-width:1023px){
+ body.skin-brand:has(#appShell:not(.hidden)),body.skin-brand:has(#authGate:not(.hidden)){background-attachment:scroll !important}
+ body.skin-brand:has(#authGate:not(.hidden)){background-position:0 0,0 0,28% center !important}
+}
+/* login text on the photo: white */
+body.skin-brand .ug-entry-title,body.skin-brand .ug-entry-slogan,body.skin-brand .ug-entry-description,body.skin-brand .ug-entry-description strong,body.skin-brand .ug-entry-credit{color:#fff !important}
+body.skin-brand .ug-entry-slogan{color:#dbe7f7 !important}
+body.skin-brand .ug-entry-description{color:#d5e1f3 !important}
+body.skin-brand .ug-entry-title span{color:#f2a51e !important}
+body.skin-brand .ug-entry-gold-line{background:linear-gradient(90deg,#f2a51e,transparent) !important}
+body.skin-brand .ug-entry-feature{background:#ffffffeb !important}
+body.skin-brand .ug-entry-badge,body.skin-brand .ug-entry-about-link{background:#ffffffeb !important}
+body.skin-brand .ug-entry-login-card{background:#fffffff2 !important}
+body.skin-brand .ug-entry-credit span{background:#ffffffeb !important}
+body.skin-brand .ug-entry-logo{border-color:#ffffff88 !important}
+/* in-app: photo clearly visible, cards lifted */
+body.skin-brand:has(#appShell:not(.hidden)) .ugec-card{box-shadow:0 10px 30px #0a1e3c40 !important}
+body.skin-brand:has(#appShell:not(.hidden)) #appShell nav{background:#ffffffeb !important}
+body.skin-brand:has(#appShell:not(.hidden)) footer,body.skin-brand:has(#appShell:not(.hidden)) footer *{color:#e8eff9 !important;text-shadow:0 1px 6px #0a1e3c}
+
+/* ===== DARK MODE (app default; the existing toggle adds body.light-mode for the light skin above) ===== */
+body.skin-brand:not(.light-mode){--c-bg:#0a1730;--c-card:#0f2038;--c-ink:#e9f0fa;--c-mute:#9db0ca;--c-line:#233a5c;--c-sage:#4f86cf;--c-sage-d:#b9d2f3;--c-tint:#18304f;--c-tint2:#14294a;--c-sand:#16294a;color-scheme:dark}
+body.skin-brand:not(.light-mode) .text-white,body.skin-brand:not(.light-mode) .font-bold,body.skin-brand:not(.light-mode) .font-black,body.skin-brand:not(.light-mode) h1,body.skin-brand:not(.light-mode) h2,body.skin-brand:not(.light-mode) h3{color:var(--c-ink)}
+body.skin-brand:not(.light-mode) > header{background:#0a1730ee !important}
+body.skin-brand:not(.light-mode) > header button > span:first-child,body.skin-brand:not(.light-mode) #refreshBtn{background:#12254432 !important;background-color:#122544 !important;border-color:var(--c-line) !important}
+body.skin-brand:not(.light-mode) .ugec-card,body.skin-brand:not(.light-mode) #tab-dashboard > div > div > .ugec-card{background:#0f2038f2 !important;border-color:var(--c-line) !important;color:var(--c-ink)}
+body.skin-brand:not(.light-mode) .ugec-card:hover{border-color:#34507a !important}
+body.skin-brand:not(.light-mode) .tab-pane .ugec-card .ugec-card,body.skin-brand:not(.light-mode) #notificationsList .ugec-card{background:#132845 !important;border-color:var(--c-line) !important}
+body.skin-brand:not(.light-mode) .tab-pane p.text-slate-400{background:#0f2038cc;border-color:#2c4670 !important}
+body.skin-brand:not(.light-mode) #appShell > div > section:first-child > .ugec-card{background:linear-gradient(125deg,#14305a,#0f2038 75%) !important;border-color:#2a4673 !important}
+body.skin-brand:not(.light-mode) #appShell > div > section:first-child > .ugec-card .text-slate-400{color:var(--c-mute) !important}
+body.skin-brand:not(.light-mode) .ugec-stat{background:#ffffff12 !important;border-color:#2a4673 !important}
+body.skin-brand:not(.light-mode) .ugec-stat::before{color:#7fb0ee !important}
+body.skin-brand:not(.light-mode) .ugec-chip,body.skin-brand:not(.light-mode) .ugec-btn-secondary{background:#1a3358 !important;color:#cfe0f7 !important}
+body.skin-brand:not(.light-mode) .ugec-chip:hover,body.skin-brand:not(.light-mode) .ugec-btn-secondary:hover{background:#244470 !important}
+body.skin-brand:not(.light-mode) .ugec-chip.amber,body.skin-brand:not(.light-mode) .ugec-btn-primary{background:#2f66b3 !important;color:#fff !important}
+body.skin-brand:not(.light-mode) .ugec-chip.amber:hover,body.skin-brand:not(.light-mode) .ugec-btn-primary:hover{background:#3b78cc !important}
+body.skin-brand:not(.light-mode) .ugec-input,body.skin-brand:not(.light-mode) input,body.skin-brand:not(.light-mode) textarea,body.skin-brand:not(.light-mode) select{background-color:#0b1a31 !important;border-color:#2a4268 !important;color:var(--c-ink) !important}
+body.skin-brand:not(.light-mode) input::placeholder,body.skin-brand:not(.light-mode) textarea::placeholder{color:#7d91ad !important}
+body.skin-brand:not(.light-mode) .ugec-input:focus,body.skin-brand:not(.light-mode) input:focus,body.skin-brand:not(.light-mode) textarea:focus{outline-color:#4f86cf !important}
+body.skin-brand:not(.light-mode) .ugec-modal-content{background:#0f2038 !important;border:1px solid var(--c-line) !important;box-shadow:0 30px 70px #000a !important;color:var(--c-ink)}
+body.skin-brand:not(.light-mode) .table-ugec thead th{background:#16294a !important;color:#cfe0f7 !important}
+body.skin-brand:not(.light-mode) .table-ugec tbody tr:hover{background:#14294a !important}
+body.skin-brand:not(.light-mode) .table-ugec td,body.skin-brand:not(.light-mode) .table-ugec th{border-color:var(--c-line) !important}
+body.skin-brand:not(.light-mode) #dashTeams .ugec-card,body.skin-brand:not(.light-mode) #dashSupervisors .ugec-card,body.skin-brand:not(.light-mode) #dashRanking .ugec-card,body.skin-brand:not(.light-mode) #teamsList .ugec-card,body.skin-brand:not(.light-mode) #dashRightTitle{border-inline-start-color:#c88a1e !important}
+/* sidebar + tabs */
+body.skin-brand:not(.light-mode):has(#appShell:not(.hidden)) #appShell nav,body.skin-brand:not(.light-mode) #appShell nav{background:#0c1c36ee !important;border-color:var(--c-line) !important}
+body.skin-brand:not(.light-mode) #appShell nav::before{color:var(--c-mute)}
+body.skin-brand:not(.light-mode) .tab-btn{color:#bccfe8 !important}
+body.skin-brand:not(.light-mode) .tab-btn i{background:#182f52 !important;color:#8fb8ee !important}
+body.skin-brand:not(.light-mode) .tab-btn:hover{background:#16294a !important;color:#fff !important}
+body.skin-brand:not(.light-mode) .tab-btn.active{background:#1c3a66 !important;color:#fff !important;box-shadow:0 4px 14px #0006 !important}
+body.skin-brand:not(.light-mode) .tab-btn.active i{background:#2f66b3 !important;color:#fff !important}
+/* quran toast */
+body.skin-brand:not(.light-mode) #quranToast > div{background:#0f2038f2 !important;border-color:var(--c-line) !important;box-shadow:0 14px 36px #000a !important}
+body.skin-brand:not(.light-mode) #quranToast > div > div:first-child{border-bottom-color:var(--c-line) !important}
+body.skin-brand:not(.light-mode) #quranToast > div > div:first-child > div:first-child{color:#cfe0f7 !important}
+body.skin-brand:not(.light-mode) #quranToast > div > div:first-child > div:first-child span:first-child{background:#1a3358 !important;color:#8fb8ee !important}
+body.skin-brand:not(.light-mode) #quranToast button{background:#1a3358 !important;color:#cfe0f7 !important}
+body.skin-brand:not(.light-mode) #quranToast button i{color:#8fb8ee !important}
+body.skin-brand:not(.light-mode) #quranToast button:last-child{background:transparent !important;color:var(--c-mute) !important}
+body.skin-brand:not(.light-mode) #quranToast > div > div:last-child{background:#1a3358 !important}
+/* photo veil: slightly deeper than light mode, photo still clear */
+body.skin-brand:not(.light-mode):has(#appShell:not(.hidden)){
+ background-color:#0a1730 !important;
+ background-image:
+  radial-gradient(420px 300px at 6% 4%,rgba(242,165,30,.08),transparent 70%),
+  linear-gradient(180deg,rgba(4,12,28,.34),rgba(4,12,28,.44) 50%,rgba(4,12,28,.58)),
+  url("ugec-bg.webp") !important}
+body.skin-brand:not(.light-mode):has(#appShell:not(.hidden)) .ugec-card{box-shadow:0 10px 30px #0008 !important}
+/* login (already photo + white text); make its cards dark glass */
+body.skin-brand:not(.light-mode) .ug-entry-feature{background:#0c1c36d9 !important;border-color:var(--c-line) !important}
+body.skin-brand:not(.light-mode) .ug-entry-feature h3{color:#fff !important}
+body.skin-brand:not(.light-mode) .ug-entry-feature p{color:#b4c6de !important}
+body.skin-brand:not(.light-mode) .ug-entry-feature-icon{background:#1a3358 !important;color:#8fb8ee !important}
+body.skin-brand:not(.light-mode) .ug-entry-badge,body.skin-brand:not(.light-mode) .ug-entry-about-link{background:#0c1c36d9 !important;border-color:var(--c-line) !important;color:#dbe8f9 !important}
+body.skin-brand:not(.light-mode) .ug-entry-login-card{background:#0c1c36ee !important;border-color:var(--c-line) !important;box-shadow:0 24px 60px #000a !important}
+body.skin-brand:not(.light-mode) .ug-entry-login-card h2{color:#fff !important}
+body.skin-brand:not(.light-mode) .ug-entry-login-subtitle,body.skin-brand:not(.light-mode) .ug-entry-access-note{color:#a9bcd6 !important}
+body.skin-brand:not(.light-mode) .ug-entry-login-icon{background:#1a3358 !important;color:#8fb8ee !important}
+body.skin-brand:not(.light-mode) .ug-entry-mentor{background:#2f66b3 !important}
+body.skin-brand:not(.light-mode) .ug-entry-team{background:#1a3358 !important;color:#dbe8f9 !important;border-color:var(--c-line) !important}
+body.skin-brand:not(.light-mode) .ug-entry-team .ug-entry-button-icon{background:#264876 !important}
+body.skin-brand:not(.light-mode) .ug-entry-apk-download{background:#12274a !important;border-color:var(--c-line) !important;color:#dbe8f9 !important}
+body.skin-brand:not(.light-mode) .ug-entry-credit span{background:#0c1c36d9 !important;color:#dbe8f9 !important;border-color:var(--c-line) !important}
+body.skin-brand:not(.light-mode) .ug-entry-logo{background:#0c1c36 !important;color:#fff !important}
+
+/* ===== creator card (landing page) ===== */
+.ug-creator-card{display:flex;align-items:center;gap:12px;margin-top:18px;padding:7px 7px 7px 28px;width:max-content;max-width:100%;background:#ffffffeb;border:1px solid #dde5ef;border-radius:999px;box-shadow:0 10px 30px #0a1e3c40}
+.ug-creator-photo{width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #f2a51e;flex:none;background:#e2eaf5}
+.ug-creator-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ug-creator-info small{font-size:10.5px;color:#6b7a90;font-weight:500}
+.ug-creator-info strong{font-size:16px;color:#14233b;font-weight:600;text-align:start}
+.ug-creator-info span{font-size:11px;color:#1f4a80;font-weight:500}
+body.skin-brand:not(.light-mode) .ug-creator-card{background:#0c1c36e6;border-color:#233a5c;box-shadow:0 10px 30px #0008}
+body.skin-brand:not(.light-mode) .ug-creator-info small{color:#9db0ca}
+body.skin-brand:not(.light-mode) .ug-creator-info strong{color:#fff}
+body.skin-brand:not(.light-mode) .ug-creator-info span{color:#8fb8ee}
+@media (max-width:640px){.ug-creator-photo{width:78px;height:78px}}
+
+/* remove the old small credit chip (the creator card replaces it) */
+body.skin-brand .ug-entry-credit{display:none !important}
+.ug-creator-info span,.ug-creator-info small,.ug-creator-info strong{white-space:nowrap}
+@media (max-width:640px){.ug-creator-card{gap:10px;margin-top:14px;padding:5px 5px 5px 22px}.ug-creator-info strong{font-size:15px}.ug-creator-info span{font-size:10.5px}.ug-creator-info small{font-size:10px}}
+
+/* v10: smaller creator card, smaller name and text, photo size unchanged (78px) */
+.ug-creator-card,body .ug-creator-card{gap:9px !important;margin-top:12px !important;padding:3px 3px 3px 16px !important}
+.ug-creator-info{gap:0 !important}
+.ug-creator-info small{font-size:9px !important}
+.ug-creator-info strong{font-size:13px !important;line-height:1.35}
+.ug-creator-info span{font-size:9.5px !important}
+
+/* v11: photo 64px, card shrinks with it */
+.ug-creator-photo,body .ug-creator-photo{width:64px !important;height:64px !important;border-width:2px !important}
+.ug-creator-card,body .ug-creator-card{gap:8px !important;margin-top:10px !important;padding:3px 3px 3px 14px !important}
+.ug-creator-info strong{font-size:12.5px !important}
+.ug-creator-info span{font-size:9px !important}
+.ug-creator-info small{font-size:8.5px !important}
+
+/* v12: series tab as a compact grid of small episode cards (CSS only; no change to the episode script) */
+body.skin-brand #seriesList{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr)) !important;gap:14px !important}
+body.skin-brand #seriesList > *{margin:0 !important}
+body.skin-brand #seriesList > .ugec-card{padding:8px 8px 10px !important;border-radius:20px !important;display:flex;flex-direction:column;gap:7px}
+body.skin-brand #seriesList > .ugec-card > *{margin:0 !important}
+body.skin-brand #seriesList > .ugec-card > .font-bold{font-size:12.5px !important;line-height:1.5;padding:0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+body.skin-brand #seriesList iframe{border-radius:14px !important}
+body.skin-brand #seriesList .ugec-chip{font-size:10.5px !important;padding:3px 10px !important;min-height:0 !important}
+body.skin-brand #seriesList > .ugec-card > div:last-child{padding:0 6px;gap:6px !important}
+@media (max-width:640px){body.skin-brand #seriesList{grid-template-columns:repeat(2,1fr) !important;gap:10px !important}}
+
+/* v13: enlarged episode player */
+.ugec-zoom{position:fixed;inset:0;z-index:99999;background:rgba(5,12,28,.82);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+.ugec-zoom-in{width:min(1100px,100%);background:#0b1b3a;border-radius:20px;padding:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid rgba(245,158,11,.5)}
+.ugec-zoom-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 8px 10px;color:#fff}
+.ugec-zoom-title{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ugec-zoom-x{background:#f59e0b;color:#0b1b3a;border:0;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.ugec-zoom iframe{display:block;width:100%;aspect-ratio:16/9;max-height:78vh;border:0;border-radius:12px;background:#000}
+#seriesList button.ugec-chip{cursor:pointer}
+
+/* v14: full screen */
+.ugec-zoom-btns{display:flex;gap:8px;flex-shrink:0}
+.ugec-zoom-fs{background:#fff;color:#0b1b3a}
+.ugec-zoom.ugec-zoom-full{padding:0;background:#000}
+.ugec-zoom.ugec-zoom-full .ugec-zoom-in{width:100%;height:100%;border-radius:0;border:0;padding:6px;display:flex;flex-direction:column}
+.ugec-zoom.ugec-zoom-full iframe{flex:1;max-height:none;aspect-ratio:auto;height:100%;border-radius:0}
+
+/* v15: thumbnail poster instead of live player on the card */
+.ugec-poster{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#0b1b3a,#1e3a6e)}
+.ugec-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ugec-poster-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:rgba(245,158,11,.95);color:#0b1b3a;display:flex;align-items:center;justify-content:center;font-size:15px;padding-left:2px;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .15s}
+.ugec-poster:hover .ugec-poster-play{transform:translate(-50%,-50%) scale(1.12)}

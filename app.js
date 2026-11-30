@@ -407,7 +407,7 @@ function toggleTheme() {
 }
 function initTheme() {
   const saved = localStorage.getItem('theme');
-  if (saved === 'light') {
+  if (saved !== 'dark') { // light is the default; only an explicit dark choice stays dark
     document.body.classList.add('light-mode');
     $('themeIcon').className = 'fa-solid fa-sun';
   }
