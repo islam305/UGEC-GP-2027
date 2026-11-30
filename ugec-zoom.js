@@ -24,7 +24,7 @@
     document.removeEventListener('keydown', onKey);
   }
   function onKey(e) { if (e.key === 'Escape') close(); }
-  function open(src, title, full) {
+  function open(src, title, full, orig) {
     close();
     box = document.createElement('div');
     box.className = 'ugec-zoom';
@@ -50,6 +50,13 @@
     var btns = document.createElement('div');
     btns.className = 'ugec-zoom-btns';
     btns.append(fb, x);
+    var dl = document.createElement('a');
+    dl.className = 'ugec-zoom-x ugec-zoom-drive';
+    dl.href = orig || src.replace(/\/preview.*$/, '/view');
+    dl.target = '_blank';
+    dl.rel = 'noopener noreferrer';
+    dl.textContent = 'فتح على Drive';
+    btns.prepend(dl);
     bar.append(t, btns);
     frame = document.createElement('iframe');
     frame.src = src;
@@ -104,6 +111,46 @@
     actions.prepend(b2);
     actions.prepend(b);
   }
+  /* Drive links anywhere on the page open in this viewer */
+  var EMBED_FOLDERS = true;
+  function embedUrl(href) {
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return null; }
+    if (u.protocol !== 'https:') return null;
+    var id, m;
+    if (u.hostname === 'drive.google.com') {
+      if ((m = /^\/file\/d\/([^\/]+)/.exec(u.pathname))) return 'https://drive.google.com/file/d/' + m[1] + '/preview';
+      if ((m = /^\/drive\/(?:u\/\d+\/)?folders\/([^\/?#]+)/.exec(u.pathname)) && EMBED_FOLDERS) return 'https://drive.google.com/embeddedfolderview?id=' + m[1] + '#list';
+      if (u.pathname === '/open' || u.pathname === '/uc') { id = u.searchParams.get('id'); if (id) return 'https://drive.google.com/file/d/' + id + '/preview'; }
+      return null;
+    }
+    if (u.hostname === 'docs.google.com') {
+      m = /^\/(document|spreadsheets|presentation)\/d\/([^\/]+)/.exec(u.pathname);
+      if (m) return 'https://docs.google.com/' + m[1] + '/d/' + m[2] + '/preview';
+      m = /^\/forms\/d\/e\/([^\/]+)/.exec(u.pathname);
+      if (m) return 'https://docs.google.com/forms/d/e/' + m[1] + '/viewform?embedded=true';
+    }
+    return null;
+  }
+  function viewerFor(a) {
+    if (!a || !a.href || a.hasAttribute('download')) return false;
+    if (a.closest && a.closest('.ugec-zoom')) return false;
+    var src = embedUrl(a.href);
+    if (!src) return false;
+    var t = (a.textContent || '').trim().replace(/\s+/g, ' ');
+    open(src, t.length > 60 ? t.slice(0, 57) + '...' : t || 'معاينة', false, a.href);
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a && viewerFor(a)) e.preventDefault();
+  });
+  var nativeClick = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    if (!this.isConnected && viewerFor(this)) return;
+    return nativeClick.apply(this, arguments);
+  };
   function scan() {
     var l = document.getElementById('seriesList');
     if (!l) return;

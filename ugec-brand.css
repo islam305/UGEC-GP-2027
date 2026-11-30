@@ -342,3 +342,8 @@ body.skin-brand #seriesList > .ugec-card > div:last-child{padding:0 6px;gap:6px 
 .ugec-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ugec-poster-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:rgba(245,158,11,.95);color:#0b1b3a;display:flex;align-items:center;justify-content:center;font-size:15px;padding-left:2px;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .15s}
 .ugec-poster:hover .ugec-poster-play{transform:translate(-50%,-50%) scale(1.12)}
+
+/* v16: Drive link in viewer */
+a.ugec-zoom-drive{text-decoration:none;display:inline-block;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+@media (max-width:520px){.ugec-zoom-btns{gap:5px}.ugec-zoom-x{padding:6px 9px;font-size:12px}.ugec-zoom-title{font-size:13px}}
+@media (max-width:520px){.ugec-zoom-bar{flex-wrap:wrap}.ugec-zoom-title{flex-basis:100%;white-space:normal;order:-1}.ugec-zoom-btns{width:100%;justify-content:flex-start}}
