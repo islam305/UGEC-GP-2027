@@ -358,3 +358,8 @@ a.ugec-zoom-drive{text-decoration:none;display:inline-block;background:transpare
 .ugec-zoom-x{padding:6px 9px;font-size:11.5px}
 .ugec-zoom iframe{flex:1 1 auto;min-height:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}
 }
+
+/* v18: keep the viewer header below the phone status bar (clock/icons). WebView often reports inset 0, so use a minimum */
+@media (max-width:700px),(max-height:520px){
+.ugec-zoom-in{padding-top:max(env(safe-area-inset-top),36px)}
+}
