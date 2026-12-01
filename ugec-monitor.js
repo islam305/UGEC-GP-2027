@@ -5,7 +5,8 @@
   'use strict';
   var URL_ = 'https://aqucvfoscohdibaqsknp.supabase.co/functions/v1/gp';
   var APIKEY = 'sb_publishable_sON5A5PDQ3C4eGAj9s3zJw_MpPv9ERl';
-  var APK_URL = 'https://www.mediafire.com/file/qu75ag5zelldetm/UGEC-GP.apk/file'; // link to the new app (APK). Leave as is to hide the update block.
+  var APK_URL = 'https://www.mediafire.com/file/ax2lazg519xo6qf/UGEC-GP.apk/file'; // link to the new app (APK). Leave as is to hide the update block.
+  var EXEMPT_DEVICES = []; // معرّفات أجهزة معفاة من طلب الموقع، مثال: ['d1a2b3c4d5']. المعرّف بيظهر تحت شاشة طلب الموقع.
   var SITE_KEY = '9ee42e5b6f476a54ee033700b4b14e1c';
   var PAGES = { dashboard: 'dashboard', sessions: 'sessions', inputs: 'inputs', tasks: 'tasks', presentations: 'presentations', reviews: 'reviews', teams: 'teams', series: 'series', report: 'report' };
   var queue = [], sending = false, lastSig = '', lastAt = 0, wasIn = false, lastSubmitAt = 0, currentTab = '';
@@ -177,6 +178,7 @@
       gateBody.appendChild(btn('جرّب تاني', '#38bdf8', '#082f49', request));
       gateBody.appendChild(logoutLink());
     }
+    gateBody.appendChild(el('div', 'margin-top:12px;font-size:11px;color:#64748b;direction:ltr;text-align:center', 'ID: ' + DEVICE));
   }
   function request() {
     if (busy) return; busy = true; render('wait');
@@ -197,7 +199,7 @@
   }
   function gate(w) {
     try {
-      if (!w.inside || w.is_mentor) { passed = false; busy = false; removeGate(); return; }
+      if (!w.inside || w.is_mentor || EXEMPT_DEVICES.indexOf(DEVICE) >= 0) { passed = false; busy = false; removeGate(); return; }
       if (passed) return;
       if (gateEl && document.body.contains(gateEl)) return;
       render('ask');
