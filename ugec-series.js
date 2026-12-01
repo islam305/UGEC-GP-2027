@@ -163,7 +163,7 @@
     const link = 'https://drive.google.com/file/d/' + encodeURIComponent(ep.file_id) + '/view';
     const open = function (full) {
       if (typeof window.ugecOpenViewer === 'function') window.ugecOpenViewer('https://drive.google.com/file/d/' + encodeURIComponent(ep.file_id) + '/preview', ep.title, full, link);
-      else window.open(link, '_blank', 'noopener');
+      else { const x = document.createElement('a'); x.href = link; x.target = '_blank'; x.rel = 'noopener noreferrer'; x.textContent = ep.title; x.click(); }  // same path sessions use: the platform viewer intercepts Drive links
     };
     const acts = [];
     acts.push(button('▶ تشغيل', function () { open(false); }));
@@ -286,3 +286,4 @@
     return result;
   };
 })();
+
