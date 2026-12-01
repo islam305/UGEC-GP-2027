@@ -7,7 +7,7 @@
   // Card images (covers) uploaded by the mentor. Stored as files in the existing storage bucket, folder "shared",
   // named ugec-cover-<episode id>-<time>.jpg. The newest file per episode is used. No database change needed.
   const COVER_PREFIX = 'ugec-cover-', COVER_DIR = 'shared';
-  let coverUrls = {};
+  let coverUrls = {}, coverInfo = '';
   async function loadCovers() {
     try {
       const bucket = db.storage.from(BUCKET);
@@ -24,7 +24,8 @@
         if (!r.error && r.data) next[id] = r.data.signedUrl;
       }));
       coverUrls = next;
-    } catch (e) { coverUrls = {}; }
+      coverInfo = 'تشخيص صور الكروت: ملفات ' + (res.data || []).length + ' • مطابقة ' + ids.length + ' • روابط ' + Object.keys(next).length;
+    } catch (e) { coverUrls = {}; coverInfo = 'تشخيص صور الكروت: خطأ ' + ((e && (e.message || e.error)) || e); }
   }
   function resizeJpeg(file) {
     return new Promise(function (resolve, reject) {
@@ -197,8 +198,9 @@
     const form = $('seriesForm');
     if (!form) return;
     form.classList.toggle('hidden', !isMentor());
-    $('seriesStatus').textContent = loadError;
-    $('seriesStatus').classList.toggle('hidden', !loadError);
+    const st = (loadError ? loadError + ' ' : '') + coverInfo;
+    $('seriesStatus').textContent = st;
+    $('seriesStatus').classList.toggle('hidden', !st);
     list('seriesList', profile ? entries : [], episodeCard);
   }
 
