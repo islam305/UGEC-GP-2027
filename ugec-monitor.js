@@ -107,6 +107,7 @@
       if (w.inside && !wasIn) { wasIn = true; send(Date.now() - lastSubmitAt < 120000 ? 'login' : 'session_resume', '', 'دخول كـ ' + (w.is_mentor ? 'مشرف' : 'جامعة')); }
       else if (!w.inside && wasIn) { wasIn = false; send('logout', '', '', { team_name: lastWho.team_name, is_mentor: lastWho.is_mentor, account_email: lastEmail }); }
       if (w.inside) lastWho = w;
+      gate(w);
     } catch (e) {}
   }
   function failWatch() {
@@ -117,6 +118,74 @@
         var s = (st.textContent || '').trim();
         if (Date.now() - lastSubmitAt < 20000 && /Invalid|invalid|خطأ|غير صحيح|رفض|استخدم بوابة/.test(s)) { send('login_failed', '', ''); lastSubmitAt = 0; }
       }).observe(st, { childList: true, characterData: true, subtree: true });
+    } catch (e) {}
+  }
+
+  // ---- mandatory location gate for non-mentor accounts (the mentor account is exempt) ----
+  var passed = false, busy = false, gateEl = null, gateBody = null;
+  function el(tag, css, text) { var e = document.createElement(tag); if (css) e.style.cssText = css; if (text) e.textContent = text; return e; }
+  function removeGate() { try { if (gateEl) gateEl.remove(); } catch (e) {} gateEl = null; gateBody = null; }
+  function ensureGate() {
+    if (gateEl && document.body.contains(gateEl)) return;
+    gateEl = el('div', 'position:fixed;inset:0;z-index:2147483000;background:rgba(2,6,23,.96);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,Tahoma,sans-serif;overflow:auto');
+    gateEl.id = 'ugecLocGate'; gateEl.setAttribute('dir', 'rtl');
+    gateBody = el('div', 'max-width:420px;width:100%;background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:16px;padding:22px;text-align:right;line-height:1.9');
+    gateEl.appendChild(gateBody); document.body.appendChild(gateEl);
+  }
+  function btn(t, bg, fg, fn) { var b = el('button', 'width:100%;padding:11px;border-radius:10px;border:0;font-weight:700;font-family:inherit;cursor:pointer;margin-top:10px;background:' + bg + ';color:' + fg, t); b.type = 'button'; b.onclick = fn; return b; }
+  function logoutLink() {
+    return btn('تسجيل خروج', '#1e293b', '#e2e8f0', function () { try { var l = document.getElementById('logoutBtn'); if (l) l.click(); } catch (e) {} });
+  }
+  function render(kind, extra) {
+    ensureGate(); gateBody.textContent = '';
+    if (kind === 'ask') {
+      gateBody.appendChild(el('div', 'font-weight:700;font-size:18px;margin-bottom:6px', 'الدخول للمنصة يحتاج تحديد الموقع'));
+      gateBody.appendChild(el('div', 'font-size:14px;color:#cbd5e1', 'المنصة بتسجل مكان الدخول لمتابعة الاستخدام وتأمين المنصة فقط. لازم توافق على الموقع عشان تكمل. بعد ما تضغط الزرار هيظهر طلب إذن الموقع من المتصفح، اختار "السماح" (Allow).'));
+      gateBody.appendChild(btn('السماح بالموقع', '#38bdf8', '#082f49', request));
+      gateBody.appendChild(logoutLink());
+    } else if (kind === 'wait') {
+      gateBody.appendChild(el('div', 'font-weight:700;font-size:18px', 'جاري تحديد الموقع...'));
+    } else {
+      var blocked = kind === 'denied';
+      gateBody.appendChild(el('div', 'font-weight:700;font-size:18px;margin-bottom:6px;color:#fca5a5', blocked ? 'الموقع مرفوض أو متقفل' : 'تعذر تحديد الموقع'));
+      gateBody.appendChild(el('div', 'font-size:14px;color:#cbd5e1', blocked ? 'مش هتقدر تدخل المنصة غير لما توافق على الموقع. لتفعيله:' : 'اتأكد إن الـ GPS / خدمة الموقع شغالة على جهازك وإن النت شغال، وبعدين جرب تاني.'));
+      if (blocked) {
+        var ul = el('div', 'font-size:13px;color:#94a3b8;margin-top:6px;line-height:1.9');
+        ul.textContent = '• كروم (أندرويد/كمبيوتر): اضغط على أيقونة القفل جنب عنوان الموقع > الأذونات (Permissions) > الموقع (Location) > السماح (Allow).  • سفاري (آيفون): اضغط على "aA" في شريط العنوان > إعدادات الموقع (Website Settings) > الموقع > السماح، أو من الإعدادات > Safari > الموقع.  • لو جهازك نفسه قافل خدمة الموقع: شغلها من إعدادات الموبايل.  بعد التفعيل اضغط "جرّب تاني".';
+        gateBody.appendChild(ul);
+      }
+      gateBody.appendChild(el('div', 'font-size:13px;color:#fde68a;margin-top:8px', 'مهم: افتح رابط المنصة من متصفح عادي مباشرة (كروم، سفاري، إيدج، فايرفوكس أو أي متصفح تاني)، مش من جوه واتساب أو فيسبوك، لأن المتصفح اللي جوه التطبيقات دي بيمنع الموقع.'));
+      gateBody.appendChild(btn('جرّب تاني', '#38bdf8', '#082f49', request));
+      gateBody.appendChild(logoutLink());
+    }
+  }
+  function request() {
+    if (busy) return; busy = true; render('wait');
+    try {
+      if (!('geolocation' in navigator)) { busy = false; render('error'); send('location_denied', '', 'المتصفح لا يدعم تحديد الموقع'); return; }
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        busy = false; passed = true; removeGate();
+        var c = pos.coords;
+        var sk = 'ugec_mon_loc_' + SESSION, done = false;
+        try { done = !!sessionStorage.getItem(sk); sessionStorage.setItem(sk, '1'); } catch (e) {}
+        if (!done) send('location', '', 'GPS', { lat: c.latitude, lon: c.longitude, accuracy_m: c.accuracy });
+      }, function (err) {
+        busy = false; var code = err && err.code;
+        render(code === 1 ? 'denied' : 'error');
+        send('location_denied', '', (code === 1 ? 'رفض/متقفل من المتصفح' : 'تعذر تحديد الموقع') + ' (' + code + ')');
+      }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+    } catch (e) { busy = false; render('error'); }
+  }
+  function gate(w) {
+    try {
+      if (!w.inside || w.is_mentor) { passed = false; busy = false; removeGate(); return; }
+      if (passed) return;
+      if (gateEl && document.body.contains(gateEl)) return;
+      render('ask');
+      // already allowed in the browser: continue without another click
+      if (navigator.permissions && navigator.permissions.query) {
+        navigator.permissions.query({ name: 'geolocation' }).then(function (r) { if (r.state === 'granted') request(); }).catch(function () {});
+      }
     } catch (e) {}
   }
   function init() {
