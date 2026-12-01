@@ -24,8 +24,8 @@
         if (!r.error && r.data) next[id] = r.data.signedUrl;
       }));
       coverUrls = next;
-      coverInfo = 'تشخيص صور الكروت: ملفات ' + (res.data || []).length + ' • مطابقة ' + ids.length + ' • روابط ' + Object.keys(next).length;
-    } catch (e) { coverUrls = {}; coverInfo = 'تشخيص صور الكروت: خطأ ' + ((e && (e.message || e.error)) || e); }
+      coverInfo = '';
+    } catch (e) { coverUrls = {}; coverInfo = ''; }
   }
   function resizeJpeg(file) {
     return new Promise(function (resolve, reject) {
