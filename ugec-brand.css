@@ -398,3 +398,25 @@ a.ugec-zoom-drive{text-decoration:none;display:inline-block;background:transpare
 @media(max-width:640px){.ugec-vrow{flex-direction:column;gap:10px}.ugec-vcover{flex:none;width:100%;max-width:none}}
 
 .ugec-vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+
+/* Row cards: override the older grid/column rules for #seriesList and #sessionsList */
+body.skin-brand #seriesList,#sessionsList{display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:14px !important}
+body.skin-brand #seriesList > .ugec-vrow,#sessionsList > .ugec-vrow{display:flex !important;flex-direction:row !important;gap:16px !important;padding:12px !important;border-radius:18px !important}
+body.skin-brand #seriesList > .ugec-vrow > .ugec-vinfo{padding:0 !important}
+.ugec-vrow .ugec-vacts{display:flex;flex-wrap:wrap;gap:8px}
+.ugec-vrow .ugec-vacts .ugec-chip,body.skin-brand #seriesList .ugec-vrow .ugec-chip{font-size:12px !important;padding:6px 14px !important;min-height:34px !important;margin:0 !important;white-space:nowrap}
+@media (max-width:640px){
+body.skin-brand #seriesList > .ugec-vrow,#sessionsList > .ugec-vrow{flex-direction:column !important;gap:10px !important;padding:10px !important}
+body.skin-brand #seriesList > .ugec-vrow > .ugec-vcover,#sessionsList > .ugec-vrow > .ugec-vcover{flex:none !important;width:100% !important;max-width:none !important}
+body.skin-brand #seriesList{grid-template-columns:minmax(0,1fr) !important}
+}
+
+/* Dashboard "latest sessions": compact row (small cover on the side) */
+#dashSessions > .ugec-vrow{display:flex !important;flex-direction:row !important;gap:12px !important;padding:8px !important;align-items:center !important}
+#dashSessions > .ugec-vrow > .ugec-vcover{flex:0 0 38% !important;width:38% !important;max-width:200px !important;border-radius:10px}
+#dashSessions .ugec-vtitle{font-size:14px;margin:0 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#dashSessions .ugec-vmeta{margin-bottom:6px;font-size:12px}
+#dashSessions .ugec-vmeta img{width:18px;height:18px}
+#dashSessions .ugec-vdesc{-webkit-line-clamp:1;font-size:12px}
+#dashSessions .ugec-vacts{margin-top:6px}
+#dashSessions .ugec-vrow .ugec-chip{font-size:11px !important;padding:3px 10px !important;min-height:28px !important}
