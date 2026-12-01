@@ -1220,8 +1220,7 @@ html body.ugec-company-open>*:not(#ugecCompanyView){display:none!important}
         </div>
         <label for="submitFileName" class="block text-sm font-bold">اسم الملف المرفوع على Drive</label>
         <input id="submitFileName" class="ugec-input" placeholder="مثال: Cairo1_SLD_Rev01.dwg" required>
-        <label for="submitFileLink" class="block text-sm">رابط الملف المباشر (اختياري)</label>
-        <input id="submitFileLink" type="url" class="ugec-input" placeholder="اتركه فارغًا لاستخدام رابط فولدر التسليم">
+        <input id="submitFileLink" type="hidden" value="">
         <textarea id="submitNotes" class="ugec-input h-24" placeholder="ملاحظات الفريق (اختياري)"></textarea>
         <label class="flex items-start gap-2 text-sm leading-relaxed" for="submitDriveConfirmed">
           <input id="submitDriveConfirmed" type="checkbox" required class="mt-1">
