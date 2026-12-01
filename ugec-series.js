@@ -41,7 +41,15 @@
       im.src = url;
     });
   }
-  function pickCover(ep) {
+  function rerenderSessions() {
+    try {
+      if (typeof renderSessions === 'function' && typeof state !== 'undefined' && state.sessions) {
+        renderSessions();
+        if ($('dashSessions')) list('dashSessions', state.sessions.slice(0, 3), sessionCard);
+      }
+    } catch (e) {}
+  }
+  function pickCover(ep, after) {
     const inp = document.createElement('input');
     inp.type = 'file'; inp.accept = 'image/*';
     inp.addEventListener('change', function () {
@@ -51,11 +59,12 @@
         if (!isMentor()) throw Error('هذه العملية متاحة للمشرف فقط.');
         if (file.size > 20 * 1024 * 1024) throw Error('الصورة أكبر من 20 ميجابايت.');
         const blob = await resizeJpeg(file);
-        const path = COVER_DIR + '/' + COVER_PREFIX + ep.id + '-' + Date.now() + '.jpg';
+        const path = COVER_DIR + '/' + COVER_PREFIX + ep.key + '-' + Date.now() + '.jpg';
         const up = await db.storage.from(BUCKET).upload(path, blob, {upsert: false, contentType: 'image/jpeg'});
         if (up.error) throw up.error;
         await loadCovers();
         renderSeries();
+        rerenderSessions();
       });
     });
     inp.click();
@@ -164,7 +173,7 @@
     a.className = 'ugec-chip inline-block'; a.textContent = 'فتح على Drive';
     acts.push(a);
     if (isMentor()) {
-      acts.push(button('صورة الكارت', function () { pickCover(ep); }));
+      acts.push(button('صورة الكارت', function () { pickCover({key: ep.id}); }));
       acts.push(button('تعديل', function () { editEpisode(ep); }));
       acts.push(button('حذف', function () { deleteEpisode(ep); }));
     }
@@ -179,11 +188,12 @@
   function sessionRow(s) {
     const acts = [];
     if (s.videoLink) acts.push(button('مشاهدة الفيديو', function () { openFile(s, 'videoLink'); }));
+    if (state.isMentor) acts.push(button('صورة الكارت', function () { pickCover({key: 's-' + s.id}); }));
     if (state.isMentor) acts.push(button('تعديل', function () { openAddSessionModal(s.id); }), button('رابط الفيديو', function () { openSessionVideoModal(s.id); }), button('حذف', function () { deleteSession(s.id); }));
     const when = ((s.date || '') + ' ' + (s.time || '')).trim();
     const legacy = legacyReferenceText(s);
     return rowCard({
-      title: s.title || '', img: '3.png', channel: s.presenter || 'UGEC GP 2027', meta: when ? [when] : [],
+      title: s.title || '', img: '3.png', cover: coverUrls['s-' + s.id], channel: s.presenter || 'UGEC GP 2027', meta: when ? [when] : [],
       desc: s.desc || '', note: legacy, onPlay: s.videoLink ? function () { openFile(s, 'videoLink'); } : null, actions: acts
     });
   }
@@ -215,6 +225,7 @@
       entries = res.data || []; loadError = '';
       await loadCovers();
       if (token !== generation) return;
+      rerenderSessions();
     } catch (err) {
       if (token !== generation || (user && user.id !== accountId)) return;
       entries = [];
