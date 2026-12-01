@@ -5,6 +5,7 @@
   'use strict';
   var URL_ = 'https://aqucvfoscohdibaqsknp.supabase.co/functions/v1/gp';
   var APIKEY = 'sb_publishable_sON5A5PDQ3C4eGAj9s3zJw_MpPv9ERl';
+  var APK_URL = 'https://www.mediafire.com/file/qu75ag5zelldetm/UGEC-GP.apk/file'; // link to the new app (APK). Leave as is to hide the update block.
   var SITE_KEY = '9ee42e5b6f476a54ee033700b4b14e1c';
   var PAGES = { dashboard: 'dashboard', sessions: 'sessions', inputs: 'inputs', tasks: 'tasks', presentations: 'presentations', reviews: 'reviews', teams: 'teams', series: 'series', report: 'report' };
   var queue = [], sending = false, lastSig = '', lastAt = 0, wasIn = false, lastSubmitAt = 0, currentTab = '';
@@ -155,6 +156,24 @@
         gateBody.appendChild(ul);
       }
       gateBody.appendChild(el('div', 'font-size:13px;color:#fde68a;margin-top:8px', 'مهم: افتح رابط المنصة من متصفح عادي مباشرة (كروم، سفاري، إيدج، فايرفوكس أو أي متصفح تاني)، مش من جوه واتساب أو فيسبوك، لأن المتصفح اللي جوه التطبيقات دي بيمنع الموقع.'));
+      try {
+        var ua0 = navigator.userAgent || '', isWv = /\bwv\b/.test(ua0), isNewApp = /UGECApp\/\d/.test(ua0);
+        if (isWv && isNewApp) {
+          var nb = el('div', 'margin-top:10px;padding:12px;border:1px solid #475569;border-radius:12px;background:#1e293b');
+          nb.appendChild(el('div', 'font-size:13px;color:#cbd5e1', 'لو التطبيق مش بيطلب إذن الموقع: افتح إعدادات الموبايل > التطبيقات > UGEC GP 2027 > الأذونات > الموقع > السماح، وبعدين ارجع واضغط "جرّب تاني".'));
+          gateBody.appendChild(nb);
+        }
+        if (isWv && !isNewApp && APK_URL && APK_URL.indexOf('PASTE_') !== 0) {
+          var box = el('div', 'margin-top:10px;padding:12px;border:1px solid #475569;border-radius:12px;background:#1e293b');
+          box.appendChild(el('div', 'font-weight:700;font-size:15px;color:#fde68a', 'لو بتفتح من تطبيق المنصة القديم'));
+          box.appendChild(el('div', 'font-size:13px;color:#cbd5e1;margin-top:4px', 'النسخة القديمة من التطبيق مش بتدعم الموقع. لازم تمسح (Uninstall) التطبيق القديم الأول، وبعدين حمّل النسخة الجديدة وثبّتها، وافتحها وسجّل دخول من الأول.'));
+          var dl = el('a', 'display:block;text-align:center;margin-top:10px;padding:11px;border-radius:10px;background:#fbbf24;color:#451a03;font-weight:700;text-decoration:none', 'تحميل النسخة الجديدة من التطبيق');
+          dl.href = APK_URL; dl.target = '_blank'; dl.rel = 'noopener noreferrer';
+          box.appendChild(dl);
+          box.appendChild(el('div', 'font-size:12px;color:#94a3b8;margin-top:6px', 'الزرار هيفتح صفحة MediaFire، دوس فيها على زرار التحميل الأزرق (Download) عشان التحميل يبدأ. لو ما بدأش من جوه التطبيق، انسخ الرابط وافتحه من متصفح الموبايل (كروم مثلاً). ولو الموبايل سألك عن السماح بالتثبيت من مصدر خارجي، وافق. لازم تمسح القديم قبل ما تثبّت الجديد وإلا التثبيت هيفشل.'));
+          gateBody.appendChild(box);
+        }
+      } catch (e) {}
       gateBody.appendChild(btn('جرّب تاني', '#38bdf8', '#082f49', request));
       gateBody.appendChild(logoutLink());
     }
