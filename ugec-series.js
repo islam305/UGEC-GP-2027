@@ -8,25 +8,43 @@
   // named ugec-cover-<episode id>-<time>.jpg. The newest file per episode is used. No database change needed.
   const COVER_PREFIX = 'ugec-cover-', COVER_DIR = 'shared';
   let coverUrls = {}, coverInfo = '';
-  async function loadCovers() {
-    try {
-      const bucket = db.storage.from(BUCKET);
-      const res = await bucket.list(COVER_DIR, {limit: 1000, search: COVER_PREFIX});
-      if (res.error) throw res.error;
-      const best = {};
-      (res.data || []).forEach(function (f) {
-        const m = /^ugec-cover-(.+)-(\d+)\.jpg$/.exec(f.name || '');
-        if (m && (!best[m[1]] || +m[2] > best[m[1]].t)) best[m[1]] = {t: +m[2], name: f.name};
-      });
-      const ids = Object.keys(best), next = {};
-      await Promise.all(ids.map(async function (id) {
-        const r = await bucket.createSignedUrl(COVER_DIR + '/' + best[id].name, 3600);
-        if (!r.error && r.data) next[id] = r.data.signedUrl;
-      }));
-      coverUrls = next;
-      coverInfo = '';
-    } catch (e) { coverUrls = {}; coverInfo = ''; }
+  let coverSeq = 0, coverLoadedAt = 0, coverBusy = null;
+  async function loadCoversOnce() {
+    const bucket = db.storage.from(BUCKET);
+    const res = await bucket.list(COVER_DIR, {limit: 1000, search: COVER_PREFIX});
+    if (res.error) throw res.error;
+    const best = {};
+    (res.data || []).forEach(function (f) {
+      const m = /^ugec-cover-(.+)-(\d+)\.jpg$/.exec(f.name || '');
+      if (m && (!best[m[1]] || +m[2] > best[m[1]].t)) best[m[1]] = {t: +m[2], name: f.name};
+    });
+    const ids = Object.keys(best), next = {};
+    await Promise.all(ids.map(async function (id) {
+      const r = await bucket.createSignedUrl(COVER_DIR + '/' + best[id].name, 86400);
+      if (r.error || !r.data) throw (r.error || Error('sign'));
+      next[id] = r.data.signedUrl;
+    }));
+    return next;
   }
+  // Never loses a good result: on any failure the last good covers stay. One retry. Only the newest call may write.
+  async function loadCovers() {
+    const my = ++coverSeq;
+    let next = null;
+    for (let i = 0; i < 2 && !next; i++) {
+      try { next = await loadCoversOnce(); } catch (e) { if (i === 0) await new Promise(function (r) { setTimeout(r, 800); }); }
+    }
+    if (my !== coverSeq || !next) return;
+    // an empty answer never wipes covers we already have (keeps what worked); changes/new ones are merged in
+    coverUrls = Object.assign({}, coverUrls, next);
+    coverLoadedAt = Date.now();
+  }
+  // signed links last 24h; refresh well before that, and again whenever the tab becomes visible after a while
+  function refreshCoversIfOld() {
+    if (!profile || !user || Date.now() - coverLoadedAt < 30 * 60 * 1000) return;
+    loadCovers().then(function () { renderSeries(); rerenderSessions(); });
+  }
+  setInterval(refreshCoversIfOld, 10 * 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshCoversIfOld(); });
   function resizeJpeg(file) {
     return new Promise(function (resolve, reject) {
       const url = URL.createObjectURL(file), im = new Image();
@@ -127,7 +145,7 @@
     if (o.cover) {
       const ci = document.createElement('img');
       ci.className = 'ugec-vimg'; ci.alt = ''; ci.loading = 'lazy'; ci.src = o.cover;
-      ci.addEventListener('error', function () { ci.remove(); });
+      ci.addEventListener('error', function () { ci.remove(); coverLoadedAt = 0; setTimeout(refreshCoversIfOld, 500); });
       cv.append(ci);
     }
     if (o.onPlay) {
@@ -280,10 +298,9 @@
   reloadData = async function () { await originalReload.apply(this, arguments); await loadSeries(); };
   const originalReset = resetAuth;
   resetAuth = function () {
-    generation++; entries = []; loadError = ''; coverUrls = {};
+    generation++; entries = []; loadError = ''; coverUrls = {}; coverLoadedAt = 0; coverSeq++;
     const result = originalReset.apply(this, arguments);
     renderSeries();
     return result;
   };
 })();
-
